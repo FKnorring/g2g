@@ -2,6 +2,32 @@
 
 Planning get-togethers with close friends: one event, one page, one conversation.
 
+## Events
+
+**Event**:
+A get-together a Host plans on g2g, with its own page, guest list, host updates and chat.
+_Avoid_: Party, meetup, gathering
+
+**Date TBD**:
+An event whose start date, or only its start time, has not been decided yet.
+_Avoid_: Draft, unscheduled, pending
+
+**Date poll**:
+A vote among an event's Guests on proposed date options, closed by the Host picking one.
+_Avoid_: Survey, scheduling poll, doodle
+
+**Host update**:
+An announcement from the Host shown on the event page and pushed as its own notification, never part of the chat.
+_Avoid_: Announcement, post, broadcast
+
+**Paper tint**:
+The colour the Host picks for an event's page background.
+_Avoid_: Theme, colour scheme
+
+**Cancelled**:
+An event the Host has called off; its page remains with read-only chat.
+_Avoid_: Archived, deleted
+
 ## People
 
 **Member**:
