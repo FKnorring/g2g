@@ -40,16 +40,19 @@ type Viewer = "guest" | "member" | "host";
 type DateState = "set" | "tbd";
 type Answer = "yes" | "maybe" | "no";
 
-const GUESTS: { name: string; rsvp: Answer | null; linked: boolean }[] = [
-  { name: "Jonas", rsvp: "yes", linked: true },
-  { name: "Mira", rsvp: "yes", linked: true },
-  { name: "Elin", rsvp: "yes", linked: false },
-  { name: "Oskar", rsvp: "yes", linked: true },
-  { name: "Ali", rsvp: "maybe", linked: true },
-  { name: "Freja", rsvp: "maybe", linked: false },
-  { name: "Noah", rsvp: "no", linked: true },
-  { name: "Ida", rsvp: null, linked: false },
-  { name: "Leo", rsvp: null, linked: true },
+const GUESTS: { name: string; rsvp: Answer | null; linked: boolean; invitedBy?: string }[] = [
+  { name: "Jonas Berg", rsvp: "yes", linked: true },
+  { name: "Mira Lindqvist", rsvp: "yes", linked: true },
+  { name: "Elin Andersson", rsvp: "yes", linked: false },
+  { name: "Oskar Nyström", rsvp: "yes", linked: true },
+  { name: "Johanna Wallenberg-Svensson", rsvp: "yes", linked: true },
+  { name: "Karl-Henrik Öberg", rsvp: "yes", linked: false, invitedBy: "Oskar Nyström" },
+  { name: "Maria Johansson", rsvp: "yes", linked: true },
+  { name: "Ali Hassan", rsvp: "maybe", linked: true },
+  { name: "Freja Holm", rsvp: "maybe", linked: false },
+  { name: "Noah Eriksson", rsvp: "no", linked: true },
+  { name: "Ida Karlsson", rsvp: null, linked: false },
+  { name: "Leo Petersson", rsvp: null, linked: true },
 ];
 
 const MESSAGES = [
@@ -65,7 +68,10 @@ const POLL = [
   { label: "Fri 21 Mar, 19:00", voters: ["Mira", "Freja", "Oskar"] },
 ];
 
-const initials = (n: string) => n.slice(0, 2).toUpperCase();
+const initials = (n: string) => {
+  const parts = n.split(/\s+/);
+  return ((parts[0]?.[0] ?? "") + (parts.length > 1 ? parts[parts.length - 1][0] : parts[0]?.[1] ?? "")).toUpperCase();
+};
 
 export function EventPrototype() {
   const [viewer, setViewer] = useState<Viewer>("guest");
@@ -432,14 +438,16 @@ function HostUpdate({ title, time, body, isHost, auto }: { title: string; time: 
 }
 
 function GuestList({ isHost }: { isHost: boolean }) {
-  const groups: { label: string; variant: "yes" | "maybe" | "no" | "secondary"; filter: (g: (typeof GUESTS)[number]) => boolean }[] = [
-    { label: "Going", variant: "yes", filter: (g) => g.rsvp === "yes" },
-    { label: "Maybe", variant: "maybe", filter: (g) => g.rsvp === "maybe" },
-    { label: "Can't go", variant: "no", filter: (g) => g.rsvp === "no" },
-    { label: "Not answered yet", variant: "secondary", filter: (g) => g.rsvp === null },
+  const [expanded, setExpanded] = useState<Record<string, boolean>>({});
+  const LIMIT = 5;
+  const groups: { label: string; Icon: typeof CheckIcon; tone: string; filter: (g: (typeof GUESTS)[number]) => boolean }[] = [
+    { label: "Going", Icon: CheckIcon, tone: "bg-yes-wash text-yes", filter: (g) => g.rsvp === "yes" },
+    { label: "Maybe", Icon: CircleHelpIcon, tone: "bg-maybe-wash text-foreground", filter: (g) => g.rsvp === "maybe" },
+    { label: "Can't go", Icon: XIcon, tone: "bg-no-wash text-foreground", filter: (g) => g.rsvp === "no" },
+    { label: "Not answered yet", Icon: CircleHelpIcon, tone: "bg-muted text-muted-foreground", filter: (g) => g.rsvp === null },
   ];
   return (
-    <section className="flex flex-col gap-3" aria-labelledby="guests">
+    <section className="flex flex-col gap-4" aria-labelledby="guests">
       <div className="flex items-center justify-between">
         <h2 id="guests" className="font-heading text-headline">Who&apos;s coming</h2>
         {isHost && (
@@ -449,25 +457,49 @@ function GuestList({ isHost }: { isHost: boolean }) {
           </Button>
         )}
       </div>
-      <div className="flex items-center gap-2">
-        <Avatar size="sm"><AvatarFallback>SA</AvatarFallback></Avatar>
-        <span className="font-semibold">Sara</span>
+
+      <div className="flex items-center gap-3">
+        <Avatar><AvatarFallback>SL</AvatarFallback></Avatar>
+        <span className="min-w-0 flex-1 font-semibold">Sara Lindgren</span>
         <Badge variant="host">Host</Badge>
       </div>
+
       {groups.map((grp) => {
         const people = GUESTS.filter(grp.filter);
         if (!people.length) return null;
+        const open = expanded[grp.label];
+        const shown = open ? people : people.slice(0, LIMIT);
         return (
-          <div key={grp.label} className="flex flex-col gap-2">
-            <Badge variant={grp.variant}>{grp.label} {people.length}</Badge>
-            <ul className="flex flex-wrap gap-2">
-              {people.map((p) => (
-                <li key={p.name} className="flex h-9 items-center gap-2 rounded-full bg-muted ps-1.5 pe-3 text-meta font-semibold">
-                  <Avatar size="sm"><AvatarFallback>{initials(p.name)}</AvatarFallback></Avatar>
-                  {p.name}
+          <div key={grp.label} className="flex flex-col">
+            <h3 className="flex items-center gap-2 pb-1 text-meta font-semibold">
+              <span className={`flex size-6 items-center justify-center rounded-full ${grp.tone}`}>
+                <grp.Icon className="size-3.5" aria-hidden="true" />
+              </span>
+              {grp.label}
+              <span className="text-muted-foreground tabular-nums">{people.length}</span>
+            </h3>
+            <ul className="divide-y divide-border">
+              {shown.map((p) => (
+                <li key={p.name} className="flex items-center gap-3 py-2.5">
+                  <Avatar><AvatarFallback>{initials(p.name)}</AvatarFallback></Avatar>
+                  <div className="flex min-w-0 flex-1 flex-col">
+                    <span className="break-words">{p.name}</span>
+                    {isHost && p.invitedBy && (
+                      <span className="text-meta text-muted-foreground">Invited by {p.invitedBy}</span>
+                    )}
+                  </div>
                 </li>
               ))}
             </ul>
+            {people.length > LIMIT && (
+              <button
+                className="flex items-center gap-1 self-start pt-1 text-meta font-semibold text-primary"
+                onClick={() => setExpanded((e) => ({ ...e, [grp.label]: !open }))}
+              >
+                <ChevronDownIcon className={`size-4 transition-transform ${open ? "rotate-180" : ""}`} aria-hidden="true" />
+                {open ? "Show fewer" : `Show all ${people.length}`}
+              </button>
+            )}
           </div>
         );
       })}
