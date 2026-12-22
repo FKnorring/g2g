@@ -1,3 +1,21 @@
+# g2g
+
+Mobile-first Next.js app for planning events with close friends.
+
+- **Product**: read [PRODUCT.md](PRODUCT.md) before planning or building any feature: users, flows, confirmed decisions, constraints.
+- **Design**: read [DESIGN.md](DESIGN.md) before editing any `.tsx` file. Its tokens live in `app/globals.css`; use the theme classes (`bg-primary`, `text-meta`, `shadow-e1`, `marker`) over raw values.
+- **Copy**: every user-facing string lives in `messages/en_US.json` (fill placeholders with `format()` from `lib/i18n.ts`); components read from it.
+
+## Building UI for new functionality
+
+Take the first rung that fits:
+
+1. **Reuse** a component from `components/ui/`.
+2. **Install** from shadcn: find a fit with `npx shadcn@latest search @shadcn -q <term>` and `npx shadcn@latest docs <name>`, add it with `npx shadcn@latest add <name>`, then adapt the generated file to DESIGN.md (sizes, radius, colours, focus ring) the way the existing `components/ui/` files are adapted.
+3. **Create** a new component in `components/`, composed from `components/ui/` parts.
+
+`components/ui/` holds shadcn-installed components only; everything g2g-specific goes in `components/`.
+
 <!-- BEGIN:nextjs-agent-rules -->
 
 ## This is NOT the Next.js you know

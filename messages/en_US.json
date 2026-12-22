@@ -2,51 +2,5 @@
   "app": {
     "name": "g2g",
     "tagline": "Get together without the fuss. One event, one page, one conversation."
-  },
-  "rsvp": {
-    "question": "Hi {name}, are you coming?",
-    "yes": "Yes",
-    "maybe": "Maybe",
-    "no": "No",
-    "going": "You're going",
-    "maybeGoing": "You might come",
-    "notGoing": "You can't make it"
-  },
-  "event": {
-    "addToCalendar": "Add to calendar",
-    "shareInvite": "Share invite",
-    "updateFrom": "Update from {name}",
-    "host": "Host",
-    "chat": "Chat",
-    "whoIsComing": "Who's coming",
-    "signInToChat": "Sign in to join the chat",
-    "messagePlaceholder": "Write a message",
-    "send": "Send"
-  },
-  "preview": {
-    "notice": "Theme preview with sample content. Replace this page when the first real screen is built.",
-    "eventTitle": "Board game night at Sara's",
-    "eventMonth": "Mar",
-    "eventDay": "14",
-    "eventWhen": "Friday, 7:00 PM",
-    "eventWhere": "Sara's place, Södermalm",
-    "hostName": "Sara",
-    "guestName": "Alex",
-    "updateTime": "2 hours ago",
-    "updateBody": "Bring your own snacks, I've got drinks covered. Starting at 7 sharp so we can fit in two games.",
-    "messages": [
-      { "name": "Jonas", "initials": "JO", "time": "6:12 PM", "body": "Can I bring Catan? It's been ages." },
-      { "name": "Sara", "initials": "SA", "time": "6:15 PM", "body": "Yes please! Wingspan is on the table too.", "isHost": true },
-      { "name": "Mira", "initials": "MI", "time": "6:20 PM", "body": "Running 15 minutes late, start without me." }
-    ],
-    "nameLabel": "Your name",
-    "nameHelp": "This is how the host and other guests will see you.",
-    "buttonsTitle": "Buttons",
-    "primary": "Create event",
-    "secondary": "Add to calendar",
-    "quiet": "Edit",
-    "goingCount": "Going 6",
-    "maybeCount": "Maybe 2",
-    "noCount": "Can't go 1"
   }
 }
