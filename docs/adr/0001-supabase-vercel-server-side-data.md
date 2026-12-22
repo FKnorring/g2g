@@ -8,7 +8,7 @@ g2g runs on Supabase in `eu-north-1` (Postgres, Auth, Realtime, Cron) and is hos
 - **Chat is Realtime Broadcast on a private channel per event**, sent by the server after a message is saved. The only RLS policy needed is on `realtime.messages`, deciding who may join an event's channel. Clients never subscribe to Postgres Changes.
 - **Supabase Cron drives all timing.** Vercel Hobby crons run at most daily, so a Supabase Cron job calls a secret-protected Next.js route every few minutes; that route sends due reminders with `web-push`. The same job keeps the free project from pausing after a week idle.
 - **Environments:** local Supabase via the CLI (Docker) with migrations in the repo; one hosted project for production, also used by previews, leaving the second free project for staging later.
-- **Sign-in:** Google and Facebook at launch; Apple later (USD 99/yr Developer Program unless g2g becomes a non-profit legal entity).
+- **Sign-in:** Google and Microsoft at launch. Apple later (USD 99/yr Developer Program unless g2g becomes a non-profit legal entity); Facebook later (Meta requires business verification before Facebook Login can go live).
 - **Known risks:** Vercel Hobby is "non-commercial" only and can be terminated without notice; Supabase Free has no backups. Both are accepted for v1; Postgres + Next.js keep a move to another host contained.
 
 ## Considered options
