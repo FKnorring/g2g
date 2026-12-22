@@ -212,7 +212,7 @@ export function EventPrototype() {
                 </p>
               </section>
 
-              <GuestList isHost={isHost} />
+              <GuestSummary isHost={isHost} />
 
               <section className="flex flex-col gap-2" aria-labelledby="chat">
                 <h2 id="chat" className="font-heading text-headline">Chat</h2>
@@ -434,6 +434,58 @@ function HostUpdate({ title, time, body, isHost, auto }: { title: string; time: 
       <p className="text-meta text-muted-foreground">{time}</p>
       <p>{body}</p>
     </div>
+  );
+}
+
+function GuestSummary({ isHost }: { isHost: boolean }) {
+  const [open, setOpen] = useState(false);
+  const going = GUESTS.filter((g) => g.rsvp === "yes");
+  const first = (n: string) => n.split(/\s+/)[0];
+  const named = going.slice(0, 3).map((g) => first(g.name));
+  const rest = going.length - named.length;
+  return (
+    <section className="flex flex-col gap-3" aria-labelledby="guests">
+      <h2 id="guests" className="font-heading text-headline">Who&apos;s coming</h2>
+      <div className="flex flex-wrap gap-2">
+        <Badge variant="yes">Going {going.length}</Badge>
+        <Badge variant="maybe">Maybe {GUESTS.filter((g) => g.rsvp === "maybe").length}</Badge>
+        <Badge variant="no">Can&apos;t go {GUESTS.filter((g) => g.rsvp === "no").length}</Badge>
+        <Badge variant="secondary">Not answered {GUESTS.filter((g) => g.rsvp === null).length}</Badge>
+      </div>
+      <div className="flex items-center gap-3">
+        <div className="flex -space-x-2">
+          {going.slice(0, 5).map((g) => (
+            <Avatar key={g.name} className="ring-2 ring-sheet"><AvatarFallback>{initials(g.name)}</AvatarFallback></Avatar>
+          ))}
+        </div>
+        <p className="text-meta text-muted-foreground">
+          {named.join(", ")}{rest > 0 ? ` and ${rest} more are going` : " are going"}
+        </p>
+      </div>
+      <div className="flex flex-wrap gap-2">
+        <Button variant="secondary" onClick={() => setOpen(true)}>
+          <UsersIcon data-icon="inline-start" aria-hidden="true" />
+          See everyone ({GUESTS.length + 1})
+        </Button>
+        {isHost && (
+          <Button variant="quiet">
+            <UserRoundIcon data-icon="inline-start" aria-hidden="true" />
+            Manage guests
+          </Button>
+        )}
+      </div>
+      <Drawer open={open} onOpenChange={setOpen}>
+        <DrawerContent className="max-h-[85svh]">
+          <DrawerHeader>
+            <DrawerTitle>Who&apos;s coming</DrawerTitle>
+            <DrawerDescription>{GUESTS.length + 1} people on the guest list</DrawerDescription>
+          </DrawerHeader>
+          <div className="overflow-y-auto px-4 pb-6">
+            <GuestList isHost={isHost} />
+          </div>
+        </DrawerContent>
+      </Drawer>
+    </section>
   );
 }
 
