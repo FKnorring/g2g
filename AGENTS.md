@@ -16,6 +16,16 @@ Take the first rung that fits:
 
 `components/ui/` holds shadcn-installed components only; everything g2g-specific goes in `components/`.
 
+## Testing
+
+Work test-first with the `tdd` skill. Every feature ships with tests:
+
+- **Unit** (Vitest): pure logic such as time zones, reminders, name display, access rules.
+- **Integration** (Vitest against local Supabase): server actions and queries. Any change to an access rule needs a test proving both the allowed and the denied case.
+- **End-to-end** (Playwright, phone viewport): the five core paths only (create + invite, RSVP via Personal link, join via Invite link, sign in + chat, date poll + pick).
+
+Migrations are generated from the Drizzle schema into `supabase/migrations/` and must stay backward compatible (expand first, contract in a later release): `main` deploys straight to production with no previews.
+
 ## Agent skills
 
 ### Issue tracker
