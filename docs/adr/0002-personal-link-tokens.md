@@ -1,0 +1,3 @@
+# Guests are identified by Personal link tokens, not anonymous auth
+
+A Guest without an account is identified by the random token in their Personal link, checked server-side against our own `guests` table, plus a per-event device cookie. We chose this over Supabase anonymous users because all data access is already server-side (ADR 0001), and anonymous auth would mint a never-cleaned-up account for every link preview and forward. Signing in through a Personal link links that Guest to the Member, merging with any existing Guest of that Member on the same event; this "claim on sign-in" logic is ours to write and test.
