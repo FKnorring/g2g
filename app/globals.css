@@ -1,0 +1,317 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+/*
+ * g2g theme: values come from DESIGN.md (the source of truth).
+ * Dark mode follows the phone's setting (prefers-color-scheme), so the
+ * `dark:` variant used by shadcn components is bound to the media query.
+ */
+@custom-variant dark (@media (prefers-color-scheme: dark));
+
+@theme inline {
+  /* Fonts (loaded with next/font in app/layout.tsx) */
+  --font-sans: var(--font-figtree), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-bricolage), var(--font-figtree), ui-sans-serif,
+    system-ui, sans-serif;
+
+  /* shadcn semantic tokens */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-pressed: var(--primary-pressed);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  /* g2g tokens */
+  --color-sheet: var(--sheet);
+  --color-marker: var(--marker);
+  --color-marker-foreground: var(--marker-foreground);
+  --color-yes: var(--yes);
+  --color-yes-foreground: var(--yes-foreground);
+  --color-yes-wash: var(--yes-wash);
+  --color-maybe: var(--maybe);
+  --color-maybe-foreground: var(--maybe-foreground);
+  --color-maybe-wash: var(--maybe-wash);
+  --color-no: var(--no);
+  --color-no-foreground: var(--no-foreground);
+  --color-no-wash: var(--no-wash);
+
+  /* Radius: DESIGN.md sm 8 / md 12 / lg 16 / xl 24, mapped onto shadcn's
+     scale so stock components land on the right corners.
+     rounded-sm 8 · rounded-md 10 · rounded-lg 12 (buttons, inputs)
+     rounded-xl 16 (cards, RSVP tiles, host updates)
+     rounded-2xl 24 (event sheet, thread column, bottom sheets) */
+  --radius-sm: 8px;
+  --radius-md: 10px;
+  --radius-lg: var(--radius);
+  --radius-xl: 16px;
+  --radius-2xl: 24px;
+  --radius-3xl: 28px;
+  --radius-4xl: 32px;
+
+  /* Elevation (ring + soft ambient ramp, never a drawn border) */
+  --shadow-e1: var(--elevation-1);
+  --shadow-e2: var(--elevation-2);
+  --shadow-e3: var(--elevation-3);
+}
+
+@theme {
+  /* Type scale from DESIGN.md */
+  --text-display: clamp(2.25rem, 1.75rem + 2vw, 3rem);
+  --text-display--line-height: 1.1;
+  --text-display--letter-spacing: -0.02em;
+  --text-display--font-weight: 650;
+  --text-headline: 1.5rem;
+  --text-headline--line-height: 1.2;
+  --text-headline--letter-spacing: -0.01em;
+  --text-headline--font-weight: 600;
+  --text-numeral: 1.75rem;
+  --text-numeral--line-height: 1;
+  --text-numeral--font-weight: 700;
+  --text-title: 1.125rem;
+  --text-title--line-height: 1.35;
+  --text-title--letter-spacing: -0.005em;
+  --text-title--font-weight: 600;
+  --text-meta: 0.875rem;
+  --text-meta--line-height: 1.4;
+  --text-micro: 0.75rem;
+  --text-micro--line-height: 1.2;
+  --text-micro--letter-spacing: 0.01em;
+  --text-micro--font-weight: 700;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+:root {
+  --radius: 12px;
+
+  /* Grounds */
+  --background: #f6f6f5; /* paper: app chrome */
+  --foreground: #29353c; /* ink */
+  --sheet: #ffffff;
+  --card: #ffffff;
+  --card-foreground: #29353c;
+  --popover: #ffffff;
+  --popover-foreground: #29353c;
+
+  /* Grape Soda: the only action colour */
+  --primary: #5536da;
+  --primary-foreground: #ffffff;
+  --primary-pressed: #4527b8;
+
+  /* White sheet + ring, used by secondary buttons */
+  --secondary: #ffffff;
+  --secondary-foreground: #29353c;
+
+  /* Field fill / ink muted */
+  --muted: #f4f5f6;
+  --muted-foreground: #5f686d;
+
+  /* Grape Wash: hover, selected rows, host updates, avatar fallbacks */
+  --accent: #efebfc;
+  --accent-foreground: #29353c;
+
+  --destructive: #b3261e; /* errors only, never "No" */
+  --border: #e3e6e8; /* hairline */
+  --input: #e3e6e8;
+  --ring: #5536da;
+
+  /* Marker + RSVP signals */
+  --marker: #ffdc74;
+  --marker-foreground: #29353c;
+  --yes: #177a45;
+  --yes-foreground: #ffffff;
+  --yes-wash: #e6f4ec;
+  --maybe: #f0883a;
+  --maybe-foreground: #29353c;
+  --maybe-wash: #fdf0e4;
+  --no: #c8384a;
+  --no-foreground: #ffffff;
+  --no-wash: #fbeaec;
+
+  /* Event paper tints (host's choice, set with data-tint on a wrapper) */
+  --tint-mint: #f2faf5;
+  --tint-lilac: #f8f4ff;
+  --tint-peach: #fff6ef;
+  --tint-sky: #f2f7ff;
+  --tint-rose: #fff2f3;
+
+  --chart-1: #5536da;
+  --chart-2: #177a45;
+  --chart-3: #f0883a;
+  --chart-4: #c8384a;
+  --chart-5: #ffdc74;
+
+  --sidebar: #ffffff;
+  --sidebar-foreground: #29353c;
+  --sidebar-primary: #5536da;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #efebfc;
+  --sidebar-accent-foreground: #29353c;
+  --sidebar-border: #e3e6e8;
+  --sidebar-ring: #5536da;
+
+  --elevation-1: 0 0 0 1px rgb(17 24 28 / 0.06) inset,
+    0 1px 2px rgb(17 24 28 / 0.04), 0 4px 12px -4px rgb(17 24 28 / 0.06);
+  --elevation-2: 0 0 0 1px rgb(17 24 28 / 0.08) inset,
+    0 2px 4px rgb(17 24 28 / 0.05), 0 12px 24px -8px rgb(17 24 28 / 0.12);
+  --elevation-3: 0 4px 8px rgb(17 24 28 / 0.08),
+    0 24px 48px -12px rgb(17 24 28 / 0.24);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0e161b;
+    --foreground: #e8ecee;
+    --sheet: #18232a;
+    --card: #18232a;
+    --card-foreground: #e8ecee;
+    --popover: #18232a;
+    --popover-foreground: #e8ecee;
+
+    --primary: #9a86ff;
+    --primary-foreground: #0b151b;
+    --primary-pressed: #8670f5;
+
+    --secondary: #18232a;
+    --secondary-foreground: #e8ecee;
+    --muted: #1f2b33;
+    --muted-foreground: #a2acb2;
+    --accent: #262043;
+    --accent-foreground: #e8ecee;
+
+    --destructive: #f2b8b5;
+    --border: #2a363d;
+    --input: #2a363d;
+    --ring: #9a86ff;
+
+    --marker: #6b5512;
+    --marker-foreground: #e8ecee;
+    --yes: #3fbf78;
+    --yes-foreground: #0b151b;
+    --yes-wash: #12291d;
+    --maybe: #f4a259;
+    --maybe-foreground: #0b151b;
+    --maybe-wash: #2d1f12;
+    --no: #f0727f;
+    --no-foreground: #0b151b;
+    --no-wash: #2e1519;
+
+    --tint-mint: #0d1915;
+    --tint-lilac: #15121f;
+    --tint-peach: #1c1410;
+    --tint-sky: #0e1522;
+    --tint-rose: #1d1115;
+
+    --chart-1: #9a86ff;
+    --chart-2: #3fbf78;
+    --chart-3: #f4a259;
+    --chart-4: #f0727f;
+    --chart-5: #6b5512;
+
+    --sidebar: #18232a;
+    --sidebar-foreground: #e8ecee;
+    --sidebar-primary: #9a86ff;
+    --sidebar-primary-foreground: #0b151b;
+    --sidebar-accent: #262043;
+    --sidebar-accent-foreground: #e8ecee;
+    --sidebar-border: #2a363d;
+    --sidebar-ring: #9a86ff;
+
+    /* Shadows nearly vanish; surface steps + the ring carry depth */
+    --elevation-1: 0 0 0 1px #2a363d inset;
+    --elevation-2: 0 0 0 1px #2a363d inset, 0 12px 24px -8px rgb(0 0 0 / 0.4);
+    --elevation-3: 0 0 0 1px #2a363d inset, 0 24px 48px -12px rgb(0 0 0 / 0.6);
+  }
+}
+
+/* Event paper: <div data-tint="mint"> repaints the canvas behind an event. */
+[data-tint="mint"] { --background: var(--tint-mint); }
+[data-tint="lilac"] { --background: var(--tint-lilac); }
+[data-tint="peach"] { --background: var(--tint-peach); }
+[data-tint="sky"] { --background: var(--tint-sky); }
+[data-tint="rose"] { --background: var(--tint-rose); }
+[data-tint] { background-color: var(--background); }
+
+/* The marker: hard-edged, one per screen (DESIGN.md "The One Marker Rule"). */
+@utility marker {
+  background-color: var(--marker);
+  color: var(--marker-foreground);
+  font-weight: 600;
+  padding-inline: 0.15em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  border-radius: 0;
+}
+
+/* The one authored moment: the marker sweeps in when a guest says yes. */
+@utility marker-sweep {
+  animation: marker-sweep 280ms var(--ease-out-expo) both;
+}
+
+@keyframes marker-sweep {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply font-sans;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+  ::selection {
+    background-color: var(--marker);
+    color: var(--marker-foreground);
+  }
+  input, textarea {
+    caret-color: var(--primary);
+  }
+  button:not(:disabled), [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
